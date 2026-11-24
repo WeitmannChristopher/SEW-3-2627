@@ -1,0 +1,48 @@
+﻿<Window x:Class="PersonenverwaltungWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PersonenverwaltungWPF"
+        mc:Ignorable="d"
+        Title="Personenverwaltung" Height="550" Width="1300"
+        MinHeight="500" MinWidth="850" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="15" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.ColumnSpan="3" Text="Personenverwaltung" FontSize="24" FontWeight="Bold" Margin="0,0,0,15" />
+        <DockPanel Grid.Row="2">
+            <UniformGrid DockPanel.Dock="Top" Columns="6" Background="#EEEEEE" Margin="3,0,3,0">
+                <TextBlock Text="Straße" Margin="4" />
+                <TextBlock Text="Hausnummer" Margin="4" />
+                <TextBlock Text="PLZ" Margin="4" />
+                <TextBlock Text="Ort" Margin="4" />
+                <TextBlock Text="Bundesland" Margin="4" />
+                <TextBlock Text="Land" Margin="4" />
+            </UniformGrid>
+            <ListView x:Name="lvAdressen" SelectionMode="Single"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      MouseDoubleClick="lvAdressen_MouseDoubleClick" />
+        </DockPanel>
+        <DockPanel Grid.Row="2" Grid.Column="2">
+            <UniformGrid DockPanel.Dock="Top" Columns="5" Background="#EEEEEE" Margin="3,0,3,0">
+                <TextBlock Text="ID" Margin="4" />
+                <TextBlock Text="Vorname" Margin="4" />
+                <TextBlock Text="Nachname" Margin="4" />
+                <TextBlock Text="Geburtsdatum" Margin="4" />
+                <TextBlock Text="E-Mail" Margin="4" />
+            </UniformGrid>
+            <ListView x:Name="lvPersonen" SelectionMode="Single"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+        </DockPanel>
+    </Grid>
+</Window>
