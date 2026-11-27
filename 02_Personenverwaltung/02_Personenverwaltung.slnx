@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="02_Personenverwaltung/02_Personenverwaltung.csproj" Id="f3806c71-1315-453f-bae6-d5c6c0336f7f" />
-  <Project Path="PersonenverwaltungWPF/PersonenverwaltungWPF.csproj" Id="39ad0bee-3a02-4034-b4db-84697145b638" />
+  <Project Path="02_PersonenverwaltungWPF/PersonenverwaltungWPF.csproj" Id="39ad0bee-3a02-4034-b4db-84697145b638" />
+  <Project Path="PersonenLibrary/PersonenLibrary.csproj" Id="02cb8994-e9a2-48cf-a531-a5b40f274848" />
 </Solution>

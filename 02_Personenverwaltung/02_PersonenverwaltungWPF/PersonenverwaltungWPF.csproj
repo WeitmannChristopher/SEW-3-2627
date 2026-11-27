@@ -51,12 +51,6 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\02_Personenverwaltung\Adresse.cs">
-      <Link>Adresse.cs</Link>
-    </Compile>
-    <Compile Include="..\02_Personenverwaltung\Person.cs">
-      <Link>Person.cs</Link>
-    </Compile>
     <ApplicationDefinition Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -99,6 +93,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PersonenLibrary\PersonenLibrary.csproj">
+      <Project>{02CB8994-E9A2-48CF-A531-A5B40F274848}</Project>
+      <Name>PersonenLibrary</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

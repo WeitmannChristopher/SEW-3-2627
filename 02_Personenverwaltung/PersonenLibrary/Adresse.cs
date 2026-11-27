@@ -1,8 +1,8 @@
 ﻿using System;
 
-namespace _02_Personenverwaltung
+namespace PersonenLibrary
 {
-    internal class Adresse
+    public class Adresse
     {
         public string Strasse { get; private set; }
         public string Hausnummer { get; private set; }
