@@ -1,48 +1,79 @@
-﻿<Window x:Class="PersonenverwaltungWPF.MainWindow"
+<Window x:Class="PersonenverwaltungWPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PersonenverwaltungWPF"
-        mc:Ignorable="d"
-        Title="Personenverwaltung" Height="550" Width="1300"
-        MinHeight="500" MinWidth="850" WindowStartupLocation="CenterScreen">
-    <Grid Margin="15">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="15" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        Title="Personenverwaltung" Height="780" Width="1100"
+        MinHeight="700" MinWidth="900" WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <DockPanel Margin="20">
+        <TextBlock DockPanel.Dock="Top" Text="Personenverwaltung" FontSize="26"
+                   FontWeight="Bold" Background="#EEEEEE" Padding="10" Margin="0,0,0,15" />
+        <TextBlock x:Name="txtStatus" DockPanel.Dock="Bottom" Margin="0,12,0,0" TextWrapping="Wrap"
+                   Text="Adresse auswählen. Änderungen werden beim Schließen gespeichert." />
+        <Grid x:Name="gridInhalt">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Adressen" FontSize="20" Margin="0,0,0,8" />
+            <TextBlock Grid.Column="2" Text="Personen" FontSize="20" Margin="0,0,0,8" />
+            <ListBox x:Name="lbAdressen" Grid.Row="1" FontSize="16"
+                     SelectionChanged="lbAdressen_SelectionChanged" />
+            <ListBox x:Name="lbPersonen" Grid.Row="1" Grid.Column="2" FontSize="16" />
 
-        <TextBlock Grid.ColumnSpan="3" Text="Personenverwaltung" FontSize="24" FontWeight="Bold" Margin="0,0,0,15" />
-        <DockPanel Grid.Row="2">
-            <UniformGrid DockPanel.Dock="Top" Columns="6" Background="#EEEEEE" Margin="3,0,3,0">
-                <TextBlock Text="Straße" Margin="4" />
-                <TextBlock Text="Hausnummer" Margin="4" />
-                <TextBlock Text="PLZ" Margin="4" />
-                <TextBlock Text="Ort" Margin="4" />
-                <TextBlock Text="Bundesland" Margin="4" />
-                <TextBlock Text="Land" Margin="4" />
-            </UniformGrid>
-            <ListView x:Name="lvAdressen" SelectionMode="Single"
-                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                      MouseDoubleClick="lvAdressen_MouseDoubleClick" />
-        </DockPanel>
-        <DockPanel Grid.Row="2" Grid.Column="2">
-            <UniformGrid DockPanel.Dock="Top" Columns="5" Background="#EEEEEE" Margin="3,0,3,0">
-                <TextBlock Text="ID" Margin="4" />
-                <TextBlock Text="Vorname" Margin="4" />
-                <TextBlock Text="Nachname" Margin="4" />
-                <TextBlock Text="Geburtsdatum" Margin="4" />
-                <TextBlock Text="E-Mail" Margin="4" />
-            </UniformGrid>
-            <ListView x:Name="lvPersonen" SelectionMode="Single"
-                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
-        </DockPanel>
-    </Grid>
+            <GroupBox Grid.Row="2" Header="Adresse erstellen" Margin="0,15,0,0" Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Content="Straße:" /><TextBox x:Name="txtStrasse" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="1" Content="Hausnummer:" /><TextBox x:Name="txtHausnummer" Grid.Row="1" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="2" Content="PLZ:" /><TextBox x:Name="txtPLZ" Grid.Row="2" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="3" Content="Ort:" /><TextBox x:Name="txtOrt" Grid.Row="3" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="4" Content="Bundesland:" /><TextBox x:Name="txtBundesland" Grid.Row="4" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="5" Content="Land:" /><TextBox x:Name="txtLand" Grid.Row="5" Grid.Column="1" Margin="3" Text="Österreich" />
+                    <Button Grid.Row="6" Grid.Column="1" Content="Speichern" Margin="3,10,3,3" Padding="8,5" Click="btnAdresseSpeichern_Click" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Grid.Row="2" Grid.Column="2" Header="Person erstellen" Margin="0,15,0,0" Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.ColumnSpan="2" Text="Hauptwohnsitz: links ausgewählte Adresse" TextWrapping="Wrap" Margin="3,0,3,10" />
+                    <Label Grid.Row="1" Content="Vorname:" /><TextBox x:Name="txtVorname" Grid.Row="1" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="2" Content="Nachname:" /><TextBox x:Name="txtNachname" Grid.Row="2" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="3" Content="Geburtsdatum:" /><DatePicker x:Name="dpGeburtsdatum" Grid.Row="3" Grid.Column="1" Margin="3" />
+                    <Label Grid.Row="4" Content="E-Mail:" /><TextBox x:Name="txtEMail" Grid.Row="4" Grid.Column="1" Margin="3" />
+                    <Button Grid.Row="5" Grid.Column="1" Content="Speichern" Margin="3,10,3,3" Padding="8,5" Click="btnPersonSpeichern_Click" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Grid.Row="3" Grid.ColumnSpan="3" Header="Wohnsitz wechseln" Margin="0,15,0,0" Padding="10">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Umziehen" Padding="18,5" Margin="10,0,0,0" Click="btnUmziehen_Click" />
+                    <TextBlock DockPanel.Dock="Top" Text="Rechts eine Person auswählen und hier die neue Adresse wählen:" Margin="0,0,0,5" />
+                    <ComboBox x:Name="cbNeueAdresse" MinHeight="28" />
+                </DockPanel>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
 </Window>

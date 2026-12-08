@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VersandLib</name>
+    </assembly>
+    <members>
+        <member name="T:VersandLib.Beleg">
+            <summary>
+            Hilfsfunktionen für Versandbelege.
+            </summary>
+        </member>
+        <member name="M:VersandLib.Beleg.Euro(System.Decimal)">
+            <summary>
+            Formatiert einen Betrag als Euro-Betrag im österreichischen Format, z. B. 12.5m → "12,50 €".
+            </summary>
+        </member>
+        <member name="M:VersandLib.Beleg.MitUst(System.Decimal,System.Decimal)">
+            <summary>
+            Rechnet einen Nettobetrag mit dem angegebenen USt-Satz (Standard 20 %) in einen Bruttobetrag um (auf 2 Nachkommastellen gerundet).
+            </summary>
+        </member>
+    </members>
+</doc>

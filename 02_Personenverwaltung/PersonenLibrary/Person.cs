@@ -58,7 +58,6 @@ namespace PersonenLibrary
         {
             return $"{Vorname} {Nachname}";
         }
-        /* Brauchen wir dann später, wenn wir die Person umziehen lassen wollen
         public void Umziehen(Adresse neueAdresse)
         {
             if (neueAdresse == null)
@@ -66,7 +65,7 @@ namespace PersonenLibrary
                 throw new ArgumentException("Neue Adresse darf nicht null sein.");
             }
             Hauptwohnsitz = neueAdresse;
-        }*/
+        }
         public override string ToString()
         {
             return $"{Id}: {VollerName()}, Alter: {BerechneAlter()}, E-Mail: {EMail}, Hauptwohnsitz: {Hauptwohnsitz}";
